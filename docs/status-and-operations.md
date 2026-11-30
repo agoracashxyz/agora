@@ -15,7 +15,8 @@ Updated **30 November 2026**.
 
 ## Implemented and tested in isolation
 
-- Deterministic, per-launch vault creation.
+- Deterministic per-launch split vaults and reusable per-identity treasuries (version 3).
+- Two different launchers assigning the same identity reuse its treasury; coin balances remain isolated.
 - Fixed 80/20 accounting.
 - Montra launch preparation and confirmation validation.
 - Wrong-account claim rejection, destination binding, expiry and replay protection.
@@ -24,13 +25,18 @@ Updated **30 November 2026**.
 
 These tests use isolated contracts/provider fixtures where necessary. They do not establish mainnet fee collection or payout success.
 
-## Activation still pending
+## Live deployment
 
-1. Fund the deployment wallet on the required networks.
-2. Deploy the factory and verify every immutable address against the approved configuration.
-3. Provision the attestor and transaction service securely with explicit spending budgets.
-4. Verify a real launch, fee collection and recipient claim.
-5. Enable unrestricted arbitrary X recipient lookup after resolving the provider credit requirement.
+Factory version 3: `0x162A22792c8BA0439941Ef3B70e263734398C8c3` on Elysium (99901).
+
+Deployment: `0x509a237caf176e5fd00b1018a407d1a8bb5d14645cd65f6e00e62fbd6dac7878`. Receipt, factory version, Montra factory, platform and attestor verified.
+
+The attestor and transaction relay are privately configured on the origin. Relay limits are 0.0001 HYPE per delivery and 0.001 HYPE per rolling 24 hours. Users pay Elysium network and launch fees. The relay has a bounded queue and does not guarantee instant inclusion.
+
+## Verification still pending
+
+1. Verify a real launch, fee collection and recipient claim.
+2. Enable unrestricted arbitrary X recipient lookup after resolving the provider credit requirement.
 
 No real launch or payout is claimed as verified before these steps pass.
 

@@ -64,3 +64,7 @@ Public market reads can be cached and combined across callers. Private sessions,
 The current service has a shared limit of 240 API/authentication requests per IP per minute, with tighter limits for recipient lookup, media upload, launch preparation and claim authorization. People sharing an IP can share that allowance. Provider quotas are additional constraints.
 
 Use backoff for failed reads. Never create a second payment merely because the first request timed out.
+
+## Recipient treasury fields (version 3)
+
+Prepared plans and coin views expose `treasuryVersion: 3` and a `treasury` address on every recipient. `GET /api/claims` returns the signed-in identity’s shared `treasury`, or null before a verified version-3 allocation exists. Claims remain per-coin and use the existing authorize/confirm endpoints. The treasury address is derived from the verified provider ID, never from a user-supplied destination.

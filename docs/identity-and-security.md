@@ -14,6 +14,12 @@ keccak256(provider + ":" + numericAccountID)
 
 A username change does not change the underlying provider ID. A different person taking an old username must not gain the original person's allocation.
 
+## Reusable treasury
+
+Each identity has one deterministic treasury under the deployed Agora factory. Future launches reuse it. Separate coin vaults enforce immutable allocations, and the treasury isolates each vault’s credit. Claim vouchers remain bound to a specific coin vault and destination. A signature for one coin cannot spend another coin’s balance.
+
+The treasury is a contract, not an account with an exportable private key. Claims still depend on the identity attestor. There is no admin withdrawal or recovery function. Send fees through registered vaults; unsolicited direct treasury transfers are not supported or recoverable.
+
 ## Permissions
 
 GitHub uses public-identity access without repository scopes. X uses its standard read-only OAuth identity scopes, which the provider describes more broadly on the consent screen. Agora uses the account-identity endpoint, not posting or messaging permissions.

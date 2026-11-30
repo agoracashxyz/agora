@@ -10,7 +10,13 @@ Agora connects Montra token launches on Elysium to identity-linked fee claims. A
 
 ## Status
 
-This is the implemented source, including Solidity contracts, backend, website and tests. **It is not an audited or mainnet-verified release.** X and GitHub login have been exercised on the hosted website. Contract deployment and a real Montra launch → collection → claim remain pending funding. Arbitrary X username resolution is subject to X API access and credits. Local integration tests use a Montra fixture, not the live protocol.
+Version 3 is deployed on Elysium. The factory address, receipt and immutable configuration have been verified:
+
+- Factory: `0x162A22792c8BA0439941Ef3B70e263734398C8c3`
+- Deployment: `0x509a237caf176e5fd00b1018a407d1a8bb5d14645cd65f6e00e62fbd6dac7878`
+- Network: Elysium, chain ID `99901`
+
+X and GitHub sign-in have been exercised on the hosted website. Read-only live launch preparation and gas simulation passed for native HYPE and EQTSLA. **A real token launch, fee collection and recipient payout remain unverified. No independent audit is claimed.** Arbitrary X username resolution is subject to X API credits. Local financial tests use isolated Montra fixtures.
 
 ## Architecture
 
@@ -22,17 +28,18 @@ flowchart LR
   W[Recipient wallet proof] --> A
   A --> S[Short-lived signed claim]
   S --> V
-  V --> R[Recipient wallet: allocated share]
+  V --> T[Reusable identity treasury]
+  T --> R[Recipient wallet: allocated share]
   V --> P[Platform wallet: 20%]
 ```
 
-The published version uses one immutable vault per coin. The same provider account ID links allocations across coins in one paginated dashboard. No private-key wallet is generated for each recipient. A reusable recipient-treasury design is planned separately and is not represented as implemented here.
+Version 3 uses one deterministic recipient treasury per provider account ID, reused across future coins under the same factory. Each coin retains an immutable split vault; collection routes its shares to the recipient treasuries. Treasury balances are isolated per coin vault. Claims are authorized through the coin vault and paid from the recipient treasury. No recipient private key is generated. The dashboard shows the shared treasury and paginated per-coin claims. Version 3 supports native HYPE and Montra-enabled ERC20 quote assets. Each asset remains separately accounted; fees are paid in the coin’s quote asset without an automatic swap.
 
 ## Repository map
 
 | Directory | Contents |
 | --- | --- |
-| `contracts/` | Fee vault and deterministic vault factory |
+| `contracts/` | Fee split vault, reusable recipient treasury and deterministic factory |
 | `src/` | HTTP API, OAuth, wallet proofs, Montra integration, indexer, browser UI |
 | `edge/` | Cloudflare proxy and public-response caching |
 | `tests/` | Contract, HTTP, identity, queue, cache and recipient-isolation tests |
@@ -59,7 +66,7 @@ Open `http://localhost:4318`. With empty credentials and deployment addresses, t
 
 ## Verification
 
-21 local regression tests cover the full mocked launch-and-claim path, eight independent recipient payouts, fixed 80/20 accounting, replay and destination protection, cross-vault rejection, OAuth binding, renamed/recycled handles, more than 100 allocations, private cache isolation and durable submission retries. CI rebuilds and runs these checks on changes.
+23 local regression tests cover the full mocked launch-and-claim path, eight independent recipient payouts, fixed 80/20 accounting, replay and destination protection, cross-vault rejection, OAuth binding, renamed/recycled handles, more than 100 allocations, private cache isolation and durable submission retries. CI rebuilds and runs these checks on changes.
 
 Passing tests are not a security audit or proof of live chain compatibility. A bounded public read benchmark is not proof of transaction capacity for thousands of concurrent users.
 

@@ -18,7 +18,7 @@ Only personal GitHub user accounts are supported; GitHub organizations are not s
 
 ## Review the two transactions
 
-1. **Create the vault.** The factory deploys a separate vault with the token, Montra hook, recipient identities and fixed shares.
+1. **Create the vault.** The factory deploys a separate coin vault with fixed shares and creates or reuses each identity’s recipient treasury in that same transaction. Future coins assigned to the same account reuse its treasury.
 2. **Launch through Montra.** The launch sends its creator-fee allocation to that vault.
 
 The steps are separate transactions, not an atomic bundle. A vault may exist even if the token launch fails. Keep the transaction hashes and resume from the failed step; do not repeat a confirmed transaction because a page took time to refresh.
@@ -44,3 +44,7 @@ The receiving wallet can differ from the wallet that launched the coin. Authoriz
 - **Expired claim authorization:** request a new authorization rather than editing the signed data.
 - **Pending transaction:** inspect its hash and receipt before resubmitting.
 - **Missing gas:** fund the wallet on the correct network.
+
+## Your treasury across coins
+
+The claim dashboard shows your reusable recipient treasury address. Each coin retains its own balance and claim button. Collection routes shares into the treasury automatically within the collection transaction; the indexer does not submit collections on a timer. A claim can collect pending fees and pay your destination wallet in one transaction.

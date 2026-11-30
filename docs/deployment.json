@@ -1,0 +1,14 @@
+{
+  "chainId": 99901,
+  "version": 3,
+  "factory": "0x162A22792c8BA0439941Ef3B70e263734398C8c3",
+  "transaction": "0x509a237caf176e5fd00b1018a407d1a8bb5d14645cd65f6e00e62fbd6dac7878",
+  "deliveryTransaction": "0x667ad9b524a1784b7b8c05e1501a6ceb1615552c0e91f42d68b01a63cc4d16d0",
+  "montraFactory": "0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15",
+  "platform": "0x15949BB9512105AF869d80FC3CE90E6D5218b0af",
+  "attestor": "0xcbb5Cb3DEd462890af458Ed95807B4e3Ce011A9a",
+  "elysiumGasHYPE": "0.00182930034075",
+  "deliveryGasHYPE": "0.0000528829",
+  "verifiedAt": "2026-11-30T18:29:45.492Z",
+  "verification": "Deployment receipt and immutable configuration verified. A live token launch and recipient payout have not yet been completed."
+}
