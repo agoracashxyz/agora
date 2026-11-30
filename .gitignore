@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.private/
+.deploy/
+data/
+artifacts/
+public/app.js
+.wrangler/
+edge/wrangler.jsonc
+*.log
+.DS_Store
