@@ -1,12 +1,12 @@
-<p align="center"><img src="public/agora-logo-transparent.png" width="100" alt="Agora logo"></p>
+<p align="center"><img src="public/geras-logo-transparent.png" width="100" alt="Geras logo"></p>
 
-# Agora
+# Geras
 
 Launch on Montra. Route creator fees to people on X and GitHub.
 
-[Website](https://agoracash.xyz) · [Documentation](https://agoracash.xyz/#docs) · [X](https://x.com/agoracashxyz)
+[Website](https://geraspay.app) · [Documentation](https://geraspay.app/#docs)
 
-Agora connects Montra token launches on Elysium to identity-linked fee claims. A launcher chooses recipients, recipients verify their social account, and an on-chain vault pays their authorized wallet. The creator allocation is split **80% to recipients and 20% to Agora**, after Montra's protocol and applicable liquidity fees.
+Geras connects Montra token launches on Elysium to identity-linked fee claims. A launcher chooses recipients, recipients verify their social account, and an on-chain vault pays their authorized wallet. The creator allocation is split **80% to recipients and 20% to Geras**, after Montra's protocol and applicable liquidity fees.
 
 ## Status
 
@@ -37,7 +37,7 @@ The published version uses one immutable vault per coin. The same provider accou
 | `edge/` | Cloudflare proxy and public-response caching |
 | `tests/` | Contract, HTTP, identity, queue, cache and recipient-isolation tests |
 | `scripts/` | Reproducible contract/browser build and isolated read benchmark |
-| `public/` | Website HTML, stylesheet and Agora assets |
+| `public/` | Website HTML, stylesheet and Geras assets |
 | `vendor/` | Montra LaunchFactory interface used by the integration |
 | `docs/` | Protocol, identity, API, operations and contribution documentation |
 
@@ -78,4 +78,4 @@ No live secrets, private keys, databases, user sessions, server IP addresses, SS
 - [Deployment status and operations](docs/status-and-operations.md)
 - [Contributing](CONTRIBUTING.md)
 
-Montra remains a separate protocol with its own fees, upgrade controls and availability. Agora is not affiliated with Bags, GitHub or X.
+Montra remains a separate protocol with its own fees, upgrade controls and availability. Geras is not affiliated with Bags, GitHub or X.
