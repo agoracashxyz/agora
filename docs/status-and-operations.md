@@ -7,8 +7,8 @@ Updated **30 November 2026**.
 ## Verified live
 
 - Public website and HTTPS.
-- GitHub OAuth login returning an authenticated identity to Agora.
-- X OAuth login returning an authenticated identity to Agora without a credit purchase.
+- GitHub OAuth login returning an authenticated identity to Geras.
+- X OAuth login returning an authenticated identity to Geras without a credit purchase.
 - GitHub username-to-account-ID resolution.
 - Montra fee-configuration reads.
 - Public listing endpoints and expired-login recovery.
