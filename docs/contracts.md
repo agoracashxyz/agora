@@ -8,16 +8,16 @@
 | --- | --- |
 | Montra launch factory | Creates the token and its trading configuration |
 | Montra hook | Accounts for creator fees associated with the token's pool |
-| AgoraVaultFactory | Creates a deterministic, separate vault for each launch |
-| AgoraVault | Collects creator fees, accounts for allocations and executes authorized claims |
-| Agora identity attestor | Verifies social ownership and signs time-limited claim authorizations |
+| Fee-vault factory | Creates a deterministic, separate vault for each launch |
+| Coin fee vault | Collects creator fees, accounts for allocations and executes authorized claims |
+| Geras identity attestor | Verifies social ownership and signs time-limited claim authorizations |
 | Indexer | Reads chain state and confirmed events for listings, balances and receipts |
 
 ## Deterministic vault creation
 
-The factory uses CREATE2 with a salt scoped to the launcher. Agora can predict the vault address before it is deployed. This avoids maintaining a finite stock of treasury wallet keys. Creating the actual vault still requires a successful transaction and gas.
+The factory uses CREATE2 with a salt scoped to the launcher. Geras can predict the vault address before it is deployed. This avoids maintaining a finite stock of treasury wallet keys. Creating the actual vault still requires a successful transaction and gas.
 
-Before accepting a launch, Agora checks the predicted vault address, deployed code, token, Montra hook, platform, attestor and each recipient allocation.
+Before accepting a launch, Geras checks the predicted vault address, deployed code, token, Montra hook, platform, attestor and each recipient allocation.
 
 ## Immutable allocation
 
@@ -67,6 +67,6 @@ Elysium chain ID: `99901`.
 
 Montra factory used by the integration: `0x38D3ef3A06D18fA3286Fb5dEAfe611be725fcD15`.
 
-No live Agora factory address is published here until deployment and immutable configuration checks succeed. Do not send funds to a predicted address as a substitute for a verified deployed contract.
+No live Geras factory address is published here until deployment and immutable configuration checks succeed. Do not send funds to a predicted address as a substitute for a verified deployed contract.
 
 Official Montra references: [Contracts](https://montramarkets.xyz/docs/contracts) and [RPC](https://montramarkets.xyz/docs/rpc).
