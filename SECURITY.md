@@ -13,7 +13,7 @@ Include affected components, prerequisites, a minimal local reproduction and exp
 - A compromised attestor can misdirect an identity's claim; percentages remain fixed.
 - The current immutable contract has no attestor rotation or admin rescue.
 - Montra contracts, RPC availability and social providers are external dependencies.
-- OAuth access tokens are not persisted by Agora.
+- OAuth access tokens are not persisted by Geras.
 
 ## Deployment review
 
