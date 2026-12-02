@@ -1,4 +1,4 @@
-<p align="center"><img src="public/geras-logo-transparent.png" width="100" alt="Geras logo"></p>
+<p align="center"><img src="https://geraspay.app/geras-logo-v2.png" width="100" alt="Geras logo"></p>
 
 # Geras
 
