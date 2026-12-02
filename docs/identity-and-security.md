@@ -4,7 +4,7 @@
 
 ## What sign-in proves
 
-GitHub and X sign-in return the provider's permanent account ID. Agora compares that ID with the identity allocated fees at launch. The account owner's real name, posting history and repository contents are not needed to establish the claim identity.
+GitHub and X sign-in return the provider's permanent account ID. Geras compares that ID with the identity allocated fees at launch. The account owner's real name, posting history and repository contents are not needed to establish the claim identity.
 
 The identity key is:
 
@@ -16,9 +16,9 @@ A username change does not change the underlying provider ID. A different person
 
 ## Permissions
 
-GitHub uses public-identity access without repository scopes. X uses its standard read-only OAuth identity scopes, which the provider describes more broadly on the consent screen. Agora uses the account-identity endpoint, not posting or messaging permissions.
+GitHub uses public-identity access without repository scopes. X uses its standard read-only OAuth identity scopes, which the provider describes more broadly on the consent screen. Geras uses the account-identity endpoint, not posting or messaging permissions.
 
-Agora's provider applications are registered as Agora. A signed-in user's own account name may still appear in the provider's account chooser; that is the user authenticating, not the platform brand.
+Geras's provider applications are registered as Geras. A signed-in user's own account name may still appear in the provider's account chooser; that is the user authenticating, not the platform brand.
 
 ## Authentication controls
 
@@ -28,18 +28,18 @@ The destination-wallet challenge is separate from social sign-in. It is purpose-
 
 ## Trust boundary
 
-The blockchain cannot independently establish who owns a social account. Vaults trust Agora's attestor to authorize the correct identity and destination. A compromised attestor could authorize an incorrect person to claim a recipient's allocation. Fixed percentages do not remove that risk.
+The blockchain cannot independently establish who owns a social account. Vaults trust Geras's attestor to authorize the correct identity and destination. A compromised attestor could authorize an incorrect person to claim a recipient's allocation. Fixed percentages do not remove that risk.
 
 The attestor cannot change the immutable split or platform destination. Nevertheless, the current design has no attestor rotation or administrative rescue. Provider compromise, provider outages, lost signing infrastructure and incorrect deployment configuration can delay or prevent claims.
 
 ## Provider limits
 
-Successful X login was verified without buying credits. Resolving an arbitrary X username is a separate API operation; the configured app's public lookup returned a credit-related rejection. Agora must not guess an account ID or accept an unverified handle in its place.
+Successful X login was verified without buying credits. Resolving an arbitrary X username is a separate API operation; the configured app's public lookup returned a credit-related rejection. Geras must not guess an account ID or accept an unverified handle in its place.
 
 GitHub public lookups use private server-side app authentication and shared in-flight requests. Provider quotas and secondary limits still apply. [GitHub documents these limits here](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
 
 ## Reporting an issue
 
-Do not post keys, login secrets, session cookies, private recipient information or exploit details in a public issue. Use the official contact links on [agoracash.xyz](https://agoracash.xyz) to arrange private disclosure.
+Do not post keys, login secrets, session cookies, private recipient information or exploit details in a public issue. Use the official contact links on [geraspay.app](https://geraspay.app) to arrange private disclosure.
 
 The implementation has tests, but no independent security audit is claimed.
