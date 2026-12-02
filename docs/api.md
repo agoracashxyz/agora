@@ -2,7 +2,7 @@
 
 [Back to documentation](README.md)
 
-Base URL: `https://agoracash.xyz`.
+Base URL: `https://geraspay.app`.
 
 This is the website's application API, not an unrestricted transaction relay. Requests remain subject to authentication, origin checks, validation and rate limits.
 
@@ -55,7 +55,7 @@ API failures return a status code and an object such as:
 
 Common codes include `verify_recipient_again`, `duplicate_recipient`, `wallet_proof_expired`, `social_sign_in_required`, `account_not_found`, `identity_provider_rate_limited` and `identity_lookup_credits_required`.
 
-Failed browser login callbacks return to Agora's claim page with a readable retry message. The callback code and state are not included in the retry URL.
+Failed browser login callbacks return to Geras's claim page with a readable retry message. The callback code and state are not included in the retry URL.
 
 ## Caching and limits
 
